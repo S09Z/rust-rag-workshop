@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rust RAG Workshop — PDF Chat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Sidebar: Ollama Status, PDF Upload, Document Index -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">RUST</span>
+        <div>
+          <h1>RAG Workshop</h1>
+          <p class="subtitle">Local PDF Search &amp; Chat</p>
+        </div>
+      </div>
+
+      <section class="card status-card">
+        <div class="status-header">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Checking Ollama...</span>
+        </div>
+        <div class="model-info" id="model-info"></div>
+      </section>
+
+      <section class="card upload-card">
+        <h2>1. Upload PDF</h2>
+        <label class="dropzone" id="dropzone" for="pdf-input">
+          <input type="file" id="pdf-input" accept=".pdf,application/pdf" hidden />
+          <div class="dropzone-content">
+            <strong>Click or drop a PDF here</strong>
+            <span>Extracts text, chunks &amp; embeds locally</span>
+          </div>
+        </label>
+        <div class="upload-status" id="upload-status"></div>
+      </section>
+
+      <section class="card docs-card">
+        <div class="docs-header">
+          <h2>2. Indexed Documents</h2>
+          <button class="btn-link" id="filter-all-btn" type="button">Search All</button>
+        </div>
+        <ul class="doc-list" id="doc-list">
+          <li class="empty-state">No PDFs indexed yet.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Right Main Panel: RAG Chat & Source Inspector -->
+    <main class="chat-panel">
+      <header class="chat-header">
+        <div>
+          <h2>Document Q&amp;A</h2>
+          <p class="active-filter" id="active-filter">Searching across: <strong>All Documents</strong></p>
+        </div>
+        <div class="controls">
+          <label for="top-k-select">Top-K Chunks:</label>
+          <select id="top-k-select">
+            <option value="2">2</option>
+            <option value="4" selected>4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="message assistant">
+          <div class="bubble">
+            Welcome to the <strong>Rust RAG Workshop</strong>! Upload a PDF on the left, then ask questions here.
+            Every answer includes the retrieved chunks and cosine similarity scores so you can see how RAG works under the hood.
+          </div>
+        </div>
+      </div>
+
+      <form class="chat-form" id="chat-form">
+        <input
+          type="text"
+          id="question-input"
+          placeholder="Ask a question about your uploaded PDFs..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="send-btn">Ask</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
